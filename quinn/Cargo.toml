@@ -79,6 +79,7 @@ directories-next = { workspace = true }
 rand = { workspace = true }
 rcgen = { workspace = true }
 clap = { workspace = true }
+iai-callgrind = "0.16"
 tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "macros", "test-util"] }
 tracing-subscriber = { workspace = true }
 url = { workspace = true }
@@ -115,6 +116,12 @@ required-features = ["__rustls-post-quantum-test"]
 
 [[bench]]
 name = "bench"
+harness = false
+required-features = ["rustls-ring"]
+
+# MS-5 instruction-count gate for the stream send path (iai-callgrind).
+[[bench]]
+name = "iai"
 harness = false
 required-features = ["rustls-ring"]
 
