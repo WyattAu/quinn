@@ -12,12 +12,16 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   test-freebsd:
     # see https://github.com/actions/runner/issues/385
     # use https://github.com/vmactions/freebsd-vm for now
     name: test on freebsd
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - name: test on freebsd
@@ -42,6 +46,7 @@ jobs:
   test-solaris:
     name: test on solaris
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - name: test on Solaris
@@ -67,6 +72,7 @@ jobs:
   test-illumos:
     name: test on illumos
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - name: test on Illumos
@@ -85,6 +91,7 @@ jobs:
   test-musl:
     name: test on musl
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       # `cc` looks for a target-prefixed compiler; point it at the one `musl-tools` installs.
       CC_x86_64_unknown_linux_musl: musl-gcc
@@ -109,6 +116,7 @@ jobs:
             rust: beta
 
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@v7
@@ -129,6 +137,7 @@ jobs:
 
   test-aws-lc-rs:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -145,6 +154,7 @@ jobs:
   wasm_test:
     name: test wasm32-unknown-unknown
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -179,6 +189,7 @@ jobs:
 
   msrv:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       # Note that we must also update the README when changing the MSRV
@@ -188,6 +199,7 @@ jobs:
 
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -211,12 +223,14 @@ jobs:
 
   audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: EmbarkStudios/cargo-deny-action@v2
 
   test-android:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     strategy:
       matrix:
@@ -284,6 +298,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     env:
       RUSTFLAGS: -Dwarnings
       # skip FIPS features outside of Linux
@@ -304,6 +319,7 @@ jobs:
           - os: macos-latest
             flags: ''
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@nightly
