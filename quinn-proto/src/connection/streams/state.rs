@@ -1053,15 +1053,16 @@ mod tests {
         connection::State as ConnState, connection::Streams,
     };
     use bytes::Bytes;
+    use units::bytes::MIB;
 
     fn make(side: Side) -> StreamsState {
         StreamsState::new(
             side,
             128u32.into(),
             128u32.into(),
-            1024 * 1024,
-            (1024 * 1024u32).into(),
-            (1024 * 1024u32).into(),
+            MIB,
+            (MIB as u32).into(),
+            (MIB as u32).into(),
         )
     }
 
@@ -1205,9 +1206,9 @@ mod tests {
             Side::Client,
             1u32.into(),
             1u32.into(),
-            1024 * 1024,
-            (1024 * 1024u32).into(),
-            (1024 * 1024u32).into(),
+            MIB,
+            (MIB as u32).into(),
+            (MIB as u32).into(),
         );
         let id = StreamId::new(Side::Server, Dir::Uni, 0);
         let initial_max = client.local_max_data;
@@ -2128,9 +2129,9 @@ mod tests {
             Side::Client,
             10_000u32.into(),
             10_000u32.into(),
-            1024 * 1024,
-            (1024 * 1024u32).into(),
-            (1024 * 1024u32).into(),
+            MIB,
+            (MIB as u32).into(),
+            (MIB as u32).into(),
         );
         assert!(client.recv.is_empty());
         assert!(client.send.is_empty());

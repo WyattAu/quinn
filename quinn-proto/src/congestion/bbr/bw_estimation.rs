@@ -2,6 +2,7 @@ use std::fmt::{Debug, Display, Formatter};
 
 use super::min_max::MinMax;
 use crate::{Duration, Instant};
+use units::bytes;
 
 #[derive(Clone, Debug, Default)]
 pub(crate) struct BandwidthEstimation {
@@ -94,7 +95,7 @@ impl Display for BandwidthEstimation {
         write!(
             f,
             "{:.3} MB/s",
-            self.get_estimate() as f32 / (1024 * 1024) as f32
+            self.get_estimate() as f32 / bytes::MIB as f32
         )
     }
 }

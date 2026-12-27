@@ -6,6 +6,7 @@ use clap::Parser;
 use quinn::{crypto::rustls::QuicServerConfig, TokioRuntime};
 use rustls::pki_types::{pem::PemObject, CertificateDer, PrivateKeyDer, PrivatePkcs8KeyDer};
 use tracing::{debug, error, info};
+use units::limits;
 
 use crate::{noprotection::NoProtectionServerConfig, CommonOpt, PERF_CIPHER_SUITES};
 
@@ -187,7 +188,7 @@ async fn drain_stream(mut stream: quinn::RecvStream) -> Result<()> {
 }
 
 async fn respond(mut bytes: u64, mut stream: quinn::SendStream) -> Result<()> {
-    static DATA: [u8; 1024 * 1024] = [42; 1024 * 1024];
+    static DATA: [u8; limits::MIB] = [42; limits::MIB];
 
     while bytes > 0 {
         let chunk_len = bytes.min(DATA.len() as u64);

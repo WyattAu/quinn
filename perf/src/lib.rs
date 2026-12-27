@@ -14,6 +14,7 @@ use quinn::{
 use rustls::crypto::ring::cipher_suite;
 use socket2::{Domain, Protocol, Socket, Type};
 use tracing::warn;
+use units::bytes;
 
 #[cfg_attr(not(feature = "json-output"), allow(dead_code))]
 pub mod stats;
@@ -182,9 +183,9 @@ pub fn parse_byte_size(s: &str) -> Result<u64, ParseIntError> {
     let s = s.trim();
 
     let multiplier = match s.chars().last() {
-        Some('T') => 1024 * 1024 * 1024 * 1024,
-        Some('G') => 1024 * 1024 * 1024,
-        Some('M') => 1024 * 1024,
+        Some('T') => bytes::TIB,
+        Some('G') => bytes::GIB,
+        Some('M') => bytes::MIB,
         Some('k') => 1024,
         _ => 1,
     };

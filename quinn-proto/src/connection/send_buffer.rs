@@ -206,6 +206,7 @@ impl SendBuffer {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use units::{bytes, limits};
 
     #[test]
     fn fragment_with_length() {
@@ -247,14 +248,14 @@ mod tests {
         let mut buf = SendBuffer::new();
 
         // Pretend we have more than 1 GB of data in the buffer
-        let chunk: Bytes = Bytes::from_static(&[0; 1024 * 1024]);
+        let chunk: Bytes = Bytes::from_static(&[0; limits::MIB]);
         for _ in 0..1025 {
             buf.write(chunk.clone());
         }
 
         const SIZE1: u64 = 64;
         const SIZE2: u64 = 16 * 1024;
-        const SIZE3: u64 = 1024 * 1024 * 1024;
+        const SIZE3: u64 = bytes::GIB;
 
         // Offset 0 requires no space
         assert_eq!(buf.poll_transmit(16), (0..16, false));
