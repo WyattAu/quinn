@@ -29,4 +29,9 @@ ignore = [
     # iai-callgrind-macros <- iai-callgrind. No safe upgrade available.
     # TODO: drop when iai-callgrind migrates to a maintained diagnostics crate.
     "RUSTSEC-2026-0173",
+    # 2026-12-29: humantime unmaintained (wraps chrono; not a vulnerability).
+    # Runtime dep via qlog <- quinn-proto. No safe upgrade available; moving
+    # off it means a breaking qlog/quinn bump.
+    # TODO: drop when qlog moves off humantime (jiff).
+    "RUSTSEC-2026-0542",
 ]
